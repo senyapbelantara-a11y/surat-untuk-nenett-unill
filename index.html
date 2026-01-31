@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Nenet</title>
+    <style>
+        :root {
+            --warna-amplop: #fafae1;
+            --warna-kertas: #ffffff;
+            --warna-teks: #444;
+            --warna-shadow: rgba(0,0,0,0.1);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: oklch(85.799% 0.06095 18.324);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-10px);
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--warna-amplop);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 30px var(--warna-shadow);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 120px solid #ff4d7d;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        .label-depan {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-left: 160px solid #ffb3c1;
+            border-right: 160px solid #ffb3c1;
+            border-bottom: 110px solid #ffb3c1;
+            border-radius: 10px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            width: 300px;
+            height: 280px;
+            background: var(--warna-kertas);
+            padding: 25px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 0.8s ease;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: var(--warna-teks);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .label-depan {
+            opacity: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-160px);
+            z-index: 3;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -60px;
+            width: 100%;
+            text-align: center;
+            color: #ff4d7d;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="lagu" preload="auto">
+        <source src="musik.mp4.mp4" type="audio/mpeg">
+    </audio>
+
+    <div class="envelope-wrapper" id="amplop">
+        <div class="label-depan">Untuk Nenet</div>
+        <div class="envelope">
+            <div class="letter">
+                <p>
+                    <strong>Nenett,</strong><br><br>
+                    Jangan sering marah-marah, jangan sering merajuk, jangan sering silent treatment.<br><br>
+                    Aku sakit kalau km gak ada. Aku sayang kamu, jangan buat aku nangis terus...
+                </p>
+            </div>
+        </div>
+        <div class="hint">Klik untuk buka surat dari aku</div>
+    </div>
+
+    <script>
+        const amplop = document.getElementById('amplop');
+        const lagu = document.getElementById('lagu');
+
+        amplop.addEventListener('click', function() {
+            // Putar lagu
+            lagu.play().catch(e => console.log("Gagal putar:", e));
+            
+            // Jalankan animasi
+            this.classList.toggle('open');
+        });
+    </script>
+
+</body>
+</html>
